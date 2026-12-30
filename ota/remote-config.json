@@ -640,7 +640,7 @@
         "bg": "#F8F9FB"
       },
       "design": {
-        "tabBarOpacity": 0.42,
+        "tabBarOpacity": 0.55,
         "greetingFontSize": 38,
         "spacingScale": 0.92,
         "sectionSpacing": 12,
@@ -649,7 +649,7 @@
         "cardRadiusScale": 1.15
       },
       "home": {
-        "showLogo": false,
+        "showLogo": true,
         "subtitle": "Just a soft place to land after the day.",
         "sections": [
           {
@@ -670,7 +670,7 @@
           },
           {
             "id": "grid",
-            "visible": false
+            "visible": true
           },
           {
             "id": "quick_links",
@@ -678,11 +678,11 @@
           },
           {
             "id": "announcements",
-            "visible": false
+            "visible": true
           },
           {
             "id": "notifications",
-            "visible": false
+            "visible": true
           },
           {
             "id": "sos",
