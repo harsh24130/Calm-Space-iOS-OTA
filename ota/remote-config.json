@@ -632,5 +632,6 @@
     "url": "",
     "dismissible": true,
     "force": false
-  }
+  },
+  "roleOverrides": {}
 }

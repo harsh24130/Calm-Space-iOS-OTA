@@ -8,6 +8,7 @@ never passwords, secret keys, tokens, or personal data.
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import re
 import sys
@@ -125,6 +126,19 @@ TEXT_KEYS = {
 }
 LINK_KEYS = {"support_url", "help_url", "privacy_url", "terms_url", "website_url"}
 BREATHING_IDS = {"box", "star", "circle", "orb"}
+ROLES = {"student", "peer", "expert", "admin"}
+# Per-profile override sections. Jo section yahan nahi hai woh
+# jaan-bujh kar global hai: enabled (kill switch), schemaVersion,
+# revision/commit/publishedAt (workflow), update/force-update
+# (poori app ka build gate). limits ke andar polling/cache bhi
+# global hain (neeche GLOBAL_ONLY_LIMITS) kyunki woh login se pehle
+# aur role pata chalne se pehle chalte hain.
+OVERRIDE_SECTIONS = {
+    "theme", "design", "home", "tabs", "features", "toolkit",
+    "support", "content", "breathing", "limits", "banner",
+    "maintenance",
+}
+GLOBAL_ONLY_LIMITS = {"pollingIntervalSeconds", "cacheTTLHours"}
 
 
 class ConfigError(ValueError):
@@ -227,7 +241,89 @@ def validate_string_list(values, path, max_items, max_len, exact=None):
         check_string(value, f"{path}[{index}]", max_len, allow_empty=False)
 
 
-def validate_config(config: dict) -> None:
+def deep_merge(base, override):
+    """Objects deep-merge, arrays/scalars replace. Inputs badle nahi jate."""
+    if isinstance(base, dict) and isinstance(override, dict):
+        merged = copy.deepcopy(base)
+        for key, value in override.items():
+            merged[key] = deep_merge(merged[key], value) if key in merged \
+                else copy.deepcopy(value)
+        return merged
+    return copy.deepcopy(override)
+
+
+def effective_config(config: dict, role: str) -> dict:
+    """Ek profile ka effective config: global base + usi role ka override.
+
+    Dusri profile ka override yahan kabhi nahi ghusta, isliye ek
+    profile ka change dusri profile ko chhu hi nahi sakta.
+    """
+    if role not in ROLES:
+        fail(f"unknown role: {role!r}")
+    base = {key: copy.deepcopy(value) for key, value in config.items()
+            if key != "roleOverrides"}
+    override = (config.get("roleOverrides") or {}).get(role) or {}
+    for section, value in override.items():
+        if section == "tabs":
+            # Override me tabs sirf is role ki list hai; base me
+            # tabs role-wise object hai.
+            tabs = base.setdefault("tabs", {})
+            if not isinstance(tabs, dict):
+                fail("tabs must be an object")
+            tabs[role] = copy.deepcopy(value)
+        else:
+            base[section] = deep_merge(base.get(section), value) \
+                if section in base else copy.deepcopy(value)
+    return base
+
+
+def validate_role_overrides(config: dict) -> None:
+    overrides = config.get("roleOverrides")
+    if overrides is None:
+        return
+    if not isinstance(overrides, dict):
+        fail("roleOverrides must be an object")
+    unknown_roles = set(overrides) - ROLES
+    if unknown_roles:
+        fail(f"roleOverrides has unknown roles: {sorted(unknown_roles)}")
+    for role, override in overrides.items():
+        path = f"roleOverrides.{role}"
+        if not isinstance(override, dict):
+            fail(f"{path} must be an object")
+        unknown = set(override) - OVERRIDE_SECTIONS
+        if unknown:
+            fail(f"{path} me ye sections per-profile nahi ho sakti "
+                 f"(global hain): {sorted(unknown)}")
+        for section, value in override.items():
+            if section == "tabs":
+                if not isinstance(value, list):
+                    fail(f"{path}.tabs must be a list (sirf {role} ke tabs)")
+            elif not isinstance(value, dict):
+                fail(f"{path}.{section} must be an object")
+        limits = override.get("limits") or {}
+        global_limits = set(limits) & GLOBAL_ONLY_LIMITS
+        if global_limits:
+            fail(f"{path}.limits me {sorted(global_limits)} global hai; "
+                 "per-profile override me mat rakho")
+        texts = (override.get("content") or {}).get("texts") or {}
+        if isinstance(texts, dict):
+            auth_keys = sorted(k for k in texts if k.startswith("auth_"))
+            if auth_keys:
+                fail(f"{path}.content.texts me {auth_keys} login screen ke "
+                     "hain; role login ke baad pata chalta hai, isliye ye "
+                     "sirf global content me rakho")
+        # Override ko global base par merge karke poora effective
+        # config wahi saare rules se validate karo jo global par
+        # lagte hain (hex, icon, link, range, protected SOS/tabs,
+        # unknown field). Isse override koi safety rule nahi tod sakta.
+        try:
+            validate_config(effective_config(config, role),
+                            _check_overrides=False)
+        except ConfigError as error:
+            fail(f"{path} invalid hai: {error}")
+
+
+def validate_config(config: dict, _check_overrides: bool = True) -> None:
     if not isinstance(config, dict):
         fail("config root must be an object")
     scan_secrets(config)
@@ -235,8 +331,10 @@ def validate_config(config: dict) -> None:
         "schemaVersion", "revision", "commit", "publishedAt", "enabled",
         "theme", "design", "home", "tabs", "features", "toolkit",
         "support", "content", "breathing", "limits", "banner",
-        "maintenance", "update",
+        "maintenance", "update", "roleOverrides",
     }, "config")
+    if _check_overrides:
+        validate_role_overrides(config)
     if config.get("schemaVersion") != 1:
         fail("schemaVersion must be 1")
     if "revision" in config and (
