@@ -3,7 +3,7 @@
 Ye public repo sirf Calm Space iOS app ki OTA design/setting ke liye hai.
 
 - Sirf `ios-ota` branch use hogi. `main` branch par push nahi karna hai.
-- `ota/remote-config.json` badal kar `ios-ota` par push karne se GitHub Actions check karke GitHub Pages par live karega.
+- `ota/remote-config.json` badal kar `ios-ota` par push karne se GitHub Actions check karke GitHub Pages par live karega. Publish sirf isi public repo se hota hai; private code repo ka workflow sirf validation karta hai.
 - Live URL: https://harsh24130.github.io/Calm-Space-iOS-OTA/remote-config.json
 - Is repo me Swift code, password, secret key, backend key, admin email ya personal data kabhi mat rakho.
 - Asal app code private repo `harsh24130/Calm-Space-iOS` me hai.
