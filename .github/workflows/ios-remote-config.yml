@@ -1,0 +1,65 @@
+name: iOS Remote Config OTA
+
+on:
+  push:
+    branches:
+      - ios-ota
+    paths:
+      - ota/remote-config.json
+      - scripts/build_remote_config.py
+      - .github/workflows/ios-remote-config.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ios-remote-config-pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    name: Validate and publish remote config
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout ios-ota branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate config
+        run: python3 scripts/build_remote_config.py --validate-only
+
+      - name: Build GitHub Pages site
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          REVISION=$((RUN_NUMBER * 100 + RUN_ATTEMPT))
+          PUBLISHED_AT="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          python3 scripts/build_remote_config.py \
+            --output-dir ota-site \
+            --revision "$REVISION" \
+            --commit "$COMMIT_SHA" \
+            --published-at "$PUBLISHED_AT"
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ota-site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

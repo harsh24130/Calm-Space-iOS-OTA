@@ -1,0 +1,636 @@
+{
+  "schemaVersion": 1,
+  "revision": 0,
+  "enabled": true,
+  "theme": {
+    "bg": "#F8F9FB",
+    "ink": "#111827",
+    "sub": "#6B7280",
+    "accent": "#7C5CD6",
+    "lavender": "#EDE9FE",
+    "blush": "#FFE4E6",
+    "blushInk": "#9F1239",
+    "indigoTint": "#E0E7FF",
+    "indigoInk": "#1E3A8A",
+    "amberBg": "#FEF3C7",
+    "amberInk": "#92400E",
+    "peach": "#FDE8D7",
+    "mint": "#DBFAEA",
+    "mintInk": "#065F46",
+    "rose": "#DB2777",
+    "card": "#FFFFFF",
+    "flame": "#F59E0B",
+    "breathMid": "#F5F0FF",
+    "chevron": "#B6B0C4",
+    "pageTint": "#E7E5F4",
+    "deepInk": "#171233",
+    "linkViolet": "#5B4BC4",
+    "mutedSoft": "#8A8496",
+    "success": "#22C55E",
+    "successInk": "#16A34A",
+    "infoBlue": "#3B82F6",
+    "pinkAccent": "#EC4899",
+    "pastelTray": [
+      "#DDA0DD",
+      "#FFC0CB",
+      "#FFEAA7",
+      "#96CEB4",
+      "#45B7D1",
+      "#4ECDC4",
+      "#BFE3D0",
+      "#C9D6E8",
+      "#F3C6C6",
+      "#F6C6B8",
+      "#F9DCC4",
+      "#DCE8C8"
+    ],
+    "moodTints": [
+      "#E0E7FF",
+      "#EDE9FE",
+      "#FFE4E6",
+      "#DDD6FE",
+      "#FEF3C7"
+    ],
+    "moodInks": [
+      "#1E3A8A",
+      "#5B21B6",
+      "#9F1239",
+      "#5B21B6",
+      "#92400E"
+    ],
+    "moodNames": [
+      "Stressed",
+      "Restless",
+      "Neutral",
+      "Calm",
+      "Joyful"
+    ]
+  },
+  "design": {
+    "fontScale": 1.0,
+    "greetingFontSize": 42,
+    "heroFontSize": 27,
+    "sectionFontSize": 19,
+    "tileFontSize": 19,
+    "ledeFontSize": 15,
+    "ctaFontSize": 14,
+    "subFontSize": 12.5,
+    "chipFontSize": 12,
+    "tabFontSize": 11,
+    "cardRadiusScale": 1.0,
+    "spacingScale": 1.0,
+    "screenPadding": 16,
+    "sectionSpacing": 16,
+    "shadowOpacity": 0.05,
+    "shadowRadius": 12,
+    "cardOpacity": 0.82,
+    "borderOpacity": 0.08,
+    "borderWidth": 1,
+    "ambientEnabled": true,
+    "ambientOpacity": 1.0,
+    "tabBarHeight": 64,
+    "tabBarHorizontalPadding": 14,
+    "tabBarBottomPadding": 8,
+    "tabIconSize": 21,
+    "showTabLabels": true,
+    "tabBarOpacity": 0.55,
+    "tabLensOpacity": 0.8,
+    "buttonHeight": 52,
+    "buttonRadius": 26,
+    "fieldHeight": 52,
+    "fieldRadius": 18,
+    "tileMinHeight": 122,
+    "tileIconSize": 44,
+    "logoSize": 46,
+    "pressScale": 0.97,
+    "pressOpacity": 0.85,
+    "animationDuration": 0.12,
+    "hapticsEnabled": true
+  },
+  "home": {
+    "sections": [
+      {
+        "id": "mood",
+        "visible": true
+      },
+      {
+        "id": "affirmation",
+        "visible": false
+      },
+      {
+        "id": "breathing",
+        "visible": true
+      },
+      {
+        "id": "duo",
+        "visible": true
+      },
+      {
+        "id": "grid",
+        "visible": true
+      },
+      {
+        "id": "quick_links",
+        "visible": false
+      },
+      {
+        "id": "announcements",
+        "visible": true
+      },
+      {
+        "id": "notifications",
+        "visible": true
+      },
+      {
+        "id": "sos",
+        "visible": true
+      }
+    ],
+    "showLogo": true,
+    "showDate": true,
+    "showStreak": true,
+    "greetingMorning": "Good morning,",
+    "greetingAfternoon": "Good afternoon,",
+    "greetingEvening": "Good evening,",
+    "greetingNight": "Good night,",
+    "subtitle": "No streaks to protect, no scores. Just a soft place to land after the day.",
+    "moodTitle": "How does today feel?",
+    "moodPrompt": "Tap a face — your check-in saves right away.",
+    "breathingTitle": "Breathe like\na slow sunset",
+    "breathingSubtitle": "4–7–8 · 5 minutes",
+    "breathingCTA": "Start breathing",
+    "breathingIcon": "wind",
+    "reflectTitle": "Reflect",
+    "reflectSubtitle": "One good thing · 3 min",
+    "reflectIcon": "book.closed",
+    "createTitle": "Create",
+    "createSubtitle": "Doodle & unwind",
+    "createIcon": "paintpalette",
+    "yourSpaceTitle": "Your space",
+    "toolkitTitle": "Toolkit",
+    "toolkitSubtitle": "Breathe, focus, ground",
+    "toolkitIcon": "leaf",
+    "calmSupportTitle": "CALM Support",
+    "calmSupportSubtitle": "Experts & peer listeners",
+    "calmSupportIcon": "heart.fill",
+    "libraryTitle": "Support",
+    "librarySubtitle": "Library, learning & help",
+    "libraryIcon": "books.vertical.fill",
+    "messagesTitle": "Messages",
+    "messagesSubtitle": "Your conversations",
+    "messagesIcon": "message.fill",
+    "announcementsTitle": "Announcements",
+    "announcementsSeeAll": "See all",
+    "announcementsEmpty": "No announcements right now. New updates from the Calm Space team will appear here.",
+    "notificationsTitle": "Notifications",
+    "notificationsSubtitle": "Reminders and updates",
+    "sosTitle": "Need urgent help?",
+    "sosSubtitle": "Emergency numbers and helplines, one tap away.",
+    "affirmationTitle": "Today's affirmation",
+    "quickLinksTitle": "Quick links"
+  },
+  "tabs": {
+    "student": [
+      {
+        "id": "home",
+        "title": "Home",
+        "icon": "house",
+        "filledIcon": "house.fill",
+        "visible": true
+      },
+      {
+        "id": "community",
+        "title": "Community",
+        "icon": "person.2",
+        "filledIcon": "person.2.fill",
+        "visible": true
+      },
+      {
+        "id": "stats",
+        "title": "Stats",
+        "icon": "chart.bar",
+        "filledIcon": "chart.bar.fill",
+        "visible": true
+      },
+      {
+        "id": "settings",
+        "title": "Settings",
+        "icon": "gearshape",
+        "filledIcon": "gearshape.fill",
+        "visible": true
+      }
+    ],
+    "peer": [
+      {
+        "id": "panel",
+        "title": "Panel",
+        "icon": "house",
+        "filledIcon": "house.fill",
+        "visible": true
+      },
+      {
+        "id": "clients",
+        "title": "Clients",
+        "icon": "person.3",
+        "filledIcon": "person.3.fill",
+        "visible": true
+      },
+      {
+        "id": "schedule",
+        "title": "Schedule",
+        "icon": "calendar",
+        "filledIcon": "calendar",
+        "visible": true
+      },
+      {
+        "id": "settings",
+        "title": "Settings",
+        "icon": "gearshape",
+        "filledIcon": "gearshape.fill",
+        "visible": true
+      }
+    ],
+    "expert": [
+      {
+        "id": "home",
+        "title": "Home",
+        "icon": "house",
+        "filledIcon": "house.fill",
+        "visible": true
+      },
+      {
+        "id": "sessions",
+        "title": "Sessions",
+        "icon": "calendar",
+        "filledIcon": "calendar",
+        "visible": true
+      },
+      {
+        "id": "clients",
+        "title": "Clients",
+        "icon": "person.3",
+        "filledIcon": "person.3.fill",
+        "visible": true
+      },
+      {
+        "id": "settings",
+        "title": "Settings",
+        "icon": "gearshape",
+        "filledIcon": "gearshape.fill",
+        "visible": true
+      }
+    ],
+    "admin": [
+      {
+        "id": "home",
+        "title": "Home",
+        "icon": "house",
+        "filledIcon": "house.fill",
+        "visible": true
+      },
+      {
+        "id": "messages",
+        "title": "Messages",
+        "icon": "message",
+        "filledIcon": "message.fill",
+        "visible": true
+      },
+      {
+        "id": "support",
+        "title": "Support",
+        "icon": "lifepreserver",
+        "filledIcon": "lifepreserver.fill",
+        "visible": true
+      },
+      {
+        "id": "moderation",
+        "title": "Moderation",
+        "icon": "shield",
+        "filledIcon": "shield.fill",
+        "visible": true
+      },
+      {
+        "id": "settings",
+        "title": "Settings",
+        "icon": "gearshape",
+        "filledIcon": "gearshape.fill",
+        "visible": true
+      }
+    ]
+  },
+  "features": {
+    "community": true,
+    "announcements": true,
+    "notifications": true,
+    "breathing": true,
+    "reflect_create": true,
+    "your_space": true,
+    "toolkit": true,
+    "library": true,
+    "booking": true,
+    "journal": true,
+    "chat": true,
+    "support": true,
+    "stats": true,
+    "avatar": true,
+    "mandala": true,
+    "doodle": true,
+    "focus": true,
+    "movement": true,
+    "playlists": true,
+    "gratitude": true,
+    "grounding": true,
+    "mood_checkin": true,
+    "streak": true,
+    "messages": true,
+    "experts": true,
+    "peers": true,
+    "help": true,
+    "learning": true
+  },
+  "toolkit": {
+    "items": [
+      {
+        "id": "breathing",
+        "visible": true,
+        "title": "Breathe",
+        "subtitle": "Box, star, circle & 4-7-8",
+        "icon": "wind"
+      },
+      {
+        "id": "focus",
+        "visible": true,
+        "title": "Focus Timer",
+        "subtitle": "One task, one gentle sprint",
+        "icon": "timer"
+      },
+      {
+        "id": "grounding",
+        "visible": true,
+        "title": "Grounding",
+        "subtitle": "5-4-3-2-1 senses reset",
+        "icon": "hand.raised"
+      },
+      {
+        "id": "movement",
+        "visible": true,
+        "title": "Movement",
+        "subtitle": "Stretch and reset your body",
+        "icon": "figure.walk"
+      },
+      {
+        "id": "mandala",
+        "visible": true,
+        "title": "Mandala",
+        "subtitle": "Fill each shape, one tap at a time",
+        "icon": "paintpalette"
+      },
+      {
+        "id": "doodle",
+        "visible": true,
+        "title": "Doodle",
+        "subtitle": "Draw, stamp shapes, save",
+        "icon": "pencil.and.outline"
+      },
+      {
+        "id": "playlists",
+        "visible": true,
+        "title": "Soundscapes",
+        "subtitle": "Calm sounds made on your phone",
+        "icon": "music.note"
+      },
+      {
+        "id": "journal",
+        "visible": true,
+        "title": "Journal",
+        "subtitle": "Private, encrypted writing",
+        "icon": "book.closed"
+      },
+      {
+        "id": "gratitude",
+        "visible": true,
+        "title": "Gratitude",
+        "subtitle": "Three good things from today",
+        "icon": "sparkles"
+      }
+    ]
+  },
+  "support": {
+    "items": [
+      {
+        "id": "messages",
+        "visible": true,
+        "title": "Messages",
+        "subtitle": "Your conversations",
+        "icon": "message.fill"
+      },
+      {
+        "id": "bookings",
+        "visible": true,
+        "title": "My Bookings",
+        "subtitle": "Sessions & history",
+        "icon": "calendar"
+      },
+      {
+        "id": "library",
+        "visible": true,
+        "title": "E-Library",
+        "subtitle": "Learning resources",
+        "icon": "books.vertical.fill"
+      },
+      {
+        "id": "emergency",
+        "visible": true,
+        "title": "Emergency",
+        "subtitle": "112 · Tele-MANAS 14416",
+        "icon": "exclamationmark.triangle.fill"
+      },
+      {
+        "id": "help",
+        "visible": true,
+        "title": "Help & Support",
+        "subtitle": "Send a message to the support team",
+        "icon": "lifepreserver"
+      },
+      {
+        "id": "notifications",
+        "visible": true,
+        "title": "Notifications",
+        "subtitle": "Announcements and reminders",
+        "icon": "bell"
+      }
+    ]
+  },
+  "content": {
+    "texts": {
+      "app_name": "Calm Space",
+      "auth_welcome_subtitle": "A gentle space for your mind. Log in to continue.",
+      "auth_login_button": "Log In",
+      "auth_create_account": "Create account",
+      "auth_help_signing_in": "Need help signing in?",
+      "auth_terms": "Terms & conditions",
+      "auth_privacy": "Privacy policy",
+      "toolkit_title": "Calm Toolkit",
+      "toolkit_subtitle": "Small exercises for a busy mind. Everything here works offline.",
+      "support_title": "Support",
+      "support_subtitle": "Talk to a CALM expert or peer listener, book a session, or find learning resources.",
+      "support_directory_title": "CALM Support Directory",
+      "support_more_help_title": "More help",
+      "support_experts_label": "Experts",
+      "support_peers_label": "Peer Listeners",
+      "support_empty_experts": "No experts are listed right now. Please check again later, or send a help request below.",
+      "support_empty_peers": "No peer listeners are listed right now. Please check again later, or send a help request below.",
+      "library_title": "E-Library",
+      "library_subtitle": "Learning resources from the Calm Space team.",
+      "library_empty": "No learning resources have been added yet. Please check again later.",
+      "journal_title": "Journal",
+      "journal_subtitle": "Private writing, locked with your password.",
+      "journal_empty": "No journal entries yet. Write your first one — only you can read it.",
+      "journal_write_button": "Write Today's Entry",
+      "gratitude_title": "Gratitude",
+      "gratitude_subtitle": "Three good things from today. Private and encrypted, like your journal.",
+      "gratitude_empty": "Your past gratitude entries will appear here.",
+      "breathing_title": "Breathe",
+      "announcements_title": "Announcements",
+      "announcements_subtitle": "Updates from the Calm Space team.",
+      "announcements_empty": "No announcements right now.",
+      "notifications_title": "Notifications",
+      "focus_title": "Focus Timer",
+      "focus_subtitle": "One task, one gentle sprint. Phone face-down.",
+      "grounding_title": "Grounding 5-4-3-2-1",
+      "grounding_subtitle": "Use your senses to come back to the present moment.",
+      "doodle_title": "Doodle Canvas",
+      "doodle_subtitle": "Draw freely, or pick a shape and drag it out. Tap once to stamp it.",
+      "avatar_title": "Choose avatar",
+      "maintenance_title": "We will be right back",
+      "maintenance_message": "Calm Space is being updated. Please try again shortly.",
+      "update_title": "Update available",
+      "update_button": "Update"
+    },
+    "links": {
+      "support_url": "",
+      "help_url": "",
+      "privacy_url": "",
+      "terms_url": "",
+      "website_url": ""
+    },
+    "affirmations": [
+      "You do not have to carry the whole day at once.",
+      "Small steps still move you forward.",
+      "Rest is part of healing, not a reward for finishing.",
+      "You are allowed to begin again, gently.",
+      "Your feelings are information, not instructions.",
+      "One slow breath can be enough for this moment.",
+      "You have survived every difficult day so far."
+    ],
+    "reflectPrompts": [
+      "What is one small thing that went okay today?",
+      "What does your mind need a little more of right now?",
+      "Write one kind sentence to yourself.",
+      "What can wait until tomorrow?",
+      "What helped, even a little, today?"
+    ],
+    "gratitudePrompts": [
+      "Something small that made you smile",
+      "A person you are thankful for",
+      "Something your body did for you today",
+      "A place where you feel calm",
+      "Something you learned recently"
+    ],
+    "groundingPrompts": [
+      "Name 5 things you can see around you.",
+      "Name 4 things you can touch or feel.",
+      "Name 3 sounds you can hear right now.",
+      "Name 2 things you can smell.",
+      "Name 1 thing you can taste."
+    ],
+    "quickLinks": []
+  },
+  "breathing": {
+    "presets": [
+      {
+        "id": "box",
+        "visible": true,
+        "label": "Box",
+        "detail": "Box breathing · 4-4-4-4. Follow the dot around each side.",
+        "inhale": 4,
+        "hold": 4,
+        "exhale": 4,
+        "holdAfterExhale": 4
+      },
+      {
+        "id": "star",
+        "visible": true,
+        "label": "Star",
+        "detail": "Star breathing · in 6, out 6. The dot traces half the star each way.",
+        "inhale": 6,
+        "exhale": 6
+      },
+      {
+        "id": "circle",
+        "visible": true,
+        "label": "Circle",
+        "detail": "Circle breathing · 4-4-4-4. The dot glides smoothly around.",
+        "inhale": 4,
+        "hold": 4,
+        "exhale": 4,
+        "holdAfterExhale": 4
+      },
+      {
+        "id": "orb",
+        "visible": true,
+        "label": "4-7-8 Orb",
+        "detail": "4-7-8 technique · in 4, hold 7, out 8. Watch the orb swell and settle.",
+        "inhale": 4,
+        "hold": 7,
+        "exhale": 8
+      }
+    ],
+    "defaultPattern": "box",
+    "soundDefault": true,
+    "targetCycles": 4,
+    "tip": "Four cycles before bed can quiet a racing mind. Shoulders down, jaw soft. Sound follows your phone's volume buttons."
+  },
+  "limits": {
+    "pollingIntervalSeconds": 60,
+    "cacheTTLHours": 168,
+    "bannerDismissHours": 24,
+    "announcementPreviewCount": 3,
+    "homeUnreadPollSeconds": 30,
+    "focusPresetsMinutes": [
+      15,
+      25,
+      45,
+      60
+    ],
+    "focusDefaultMinutes": 25,
+    "gratitudeInitialCount": 3,
+    "journalPreviewLines": 4,
+    "libraryPreviewCount": 50
+  },
+  "banner": {
+    "id": "announcement",
+    "title": "",
+    "message": "",
+    "visible": false,
+    "icon": "sparkles",
+    "actionTitle": "",
+    "actionURL": "",
+    "dismissible": true
+  },
+  "maintenance": {
+    "enabled": false,
+    "title": "We will be right back",
+    "message": "Calm Space is being updated. Please try again shortly.",
+    "allowDismiss": true
+  },
+  "update": {
+    "minBuild": null,
+    "title": "Update available",
+    "message": "",
+    "buttonTitle": "Update",
+    "url": "",
+    "dismissible": true,
+    "force": false
+  }
+}
