@@ -633,5 +633,93 @@
     "dismissible": true,
     "force": false
   },
-  "roleOverrides": {}
+  "roleOverrides": {
+    "student": {
+      "theme": {
+        "peach": "#FED7AA",
+        "bg": "#F8F9FB"
+      },
+      "design": {
+        "tabBarOpacity": 0.42,
+        "greetingFontSize": 38,
+        "spacingScale": 0.92,
+        "sectionSpacing": 12,
+        "tileMinHeight": 104,
+        "tileIconSize": 42,
+        "cardRadiusScale": 1.15
+      },
+      "home": {
+        "showLogo": false,
+        "subtitle": "Just a soft place to land after the day.",
+        "sections": [
+          {
+            "id": "mood",
+            "visible": true
+          },
+          {
+            "id": "affirmation",
+            "visible": false
+          },
+          {
+            "id": "breathing",
+            "visible": true
+          },
+          {
+            "id": "duo",
+            "visible": true
+          },
+          {
+            "id": "grid",
+            "visible": false
+          },
+          {
+            "id": "quick_links",
+            "visible": false
+          },
+          {
+            "id": "announcements",
+            "visible": false
+          },
+          {
+            "id": "notifications",
+            "visible": false
+          },
+          {
+            "id": "sos",
+            "visible": true
+          }
+        ]
+      },
+      "tabs": [
+        {
+          "id": "home",
+          "title": "Home",
+          "icon": "house",
+          "filledIcon": "house.fill",
+          "visible": true
+        },
+        {
+          "id": "stats",
+          "title": "Stats",
+          "icon": "chart.bar",
+          "filledIcon": "chart.bar.fill",
+          "visible": true
+        },
+        {
+          "id": "community",
+          "title": "Community",
+          "icon": "person.2",
+          "filledIcon": "person.2.fill",
+          "visible": true
+        },
+        {
+          "id": "settings",
+          "title": "Settings",
+          "icon": "gearshape",
+          "filledIcon": "gearshape.fill",
+          "visible": true
+        }
+      ]
+    }
+  }
 }
