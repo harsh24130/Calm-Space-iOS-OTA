@@ -3,18 +3,18 @@
   "revision": 0,
   "enabled": true,
   "theme": {
-    "bg": "#F8F9FB",
+    "bg": "#E7E4FB",
     "ink": "#111827",
     "sub": "#6B7280",
     "accent": "#7C5CD6",
-    "lavender": "#EDE9FE",
-    "blush": "#FFE4E6",
+    "lavender": "#E5B9F6",
+    "blush": "#FCD3DF",
     "blushInk": "#9F1239",
     "indigoTint": "#E0E7FF",
     "indigoInk": "#1E3A8A",
     "amberBg": "#FEF3C7",
     "amberInk": "#92400E",
-    "peach": "#FDE8D7",
+    "peach": "#FAC7D8",
     "mint": "#DBFAEA",
     "mintInk": "#065F46",
     "rose": "#DB2777",
@@ -30,6 +30,11 @@
     "successInk": "#16A34A",
     "infoBlue": "#3B82F6",
     "pinkAccent": "#EC4899",
+    "bgPink": "#FAC7D8",
+    "bgLavender": "#F7ECFA",
+    "bgLilac": "#E5B9F6",
+    "bgBlue": "#C9D9FD",
+    "bgPale": "#E2E7FD",
     "pastelTray": [
       "#DDA0DD",
       "#FFC0CB",
@@ -636,8 +641,8 @@
   "roleOverrides": {
     "student": {
       "theme": {
-        "peach": "#FED7AA",
-        "bg": "#F8F9FB"
+        "peach": "#FAC7D8",
+        "bg": "#E7E4FB"
       },
       "design": {
         "tabBarOpacity": 0.55,

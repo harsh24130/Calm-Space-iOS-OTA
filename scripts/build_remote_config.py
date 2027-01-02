@@ -54,7 +54,8 @@ THEME_KEYS = {
     "indigoTint", "indigoInk", "amberBg", "amberInk", "peach", "mint",
     "mintInk", "rose", "card", "flame", "breathMid", "chevron",
     "pageTint", "deepInk", "linkViolet", "mutedSoft", "success",
-    "successInk", "infoBlue", "pinkAccent", "pastelTray", "moodTints",
+    "successInk", "infoBlue", "pinkAccent", "bgPink", "bgLavender",
+    "bgLilac", "bgBlue", "bgPale", "pastelTray", "moodTints",
     "moodInks", "moodNames",
 }
 
